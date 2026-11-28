@@ -18,8 +18,28 @@ model User {
   email String @unique
   password String 
 
+  jogadores Jogador[]
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @default(now()) @map("updated_at")
 
   @@map("users")
+}
+
+model Jogador {
+  id String @id @default(uuid())
+  nome String
+  time String
+  divisao String
+  gols Int
+  posicao String?
+  fotoUrl String? @map("foto_url")
+
+  userId String @map("user_id")
+  user User @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("jogadores")
 }
