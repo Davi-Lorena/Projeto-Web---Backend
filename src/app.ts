@@ -3,8 +3,11 @@ import "express-async-errors"
 import express from 'express'
 import { routes } from './routes/routes'
 import { errorHandling } from "./middlewares/error-handling"
+import cors from 'cors'
 
 const app = express()
+
+app.use(cors({ origin: "http://localhost:3000" }))
 
 app.use(express.json())
 
