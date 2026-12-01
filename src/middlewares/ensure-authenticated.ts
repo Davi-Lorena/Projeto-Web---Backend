@@ -15,7 +15,7 @@ export function ensureAuthenticated(req: Request, res: Response, next: NextFunct
         const authorization = req.headers.authorization
 
         if(!authorization) {
-            throw new AppError("Não há Token JWT")
+            throw new AppError("Não há Token JWT", 401)
         }
 
         const [ , token] = authorization.split(" ")
@@ -30,6 +30,6 @@ export function ensureAuthenticated(req: Request, res: Response, next: NextFunct
         return next()
 
     } catch (error) {
-        throw new AppError("Token JWT Inválido!")
+        throw new AppError("Token JWT Inválido!", 401)
     }
 }
