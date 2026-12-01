@@ -19,7 +19,7 @@ class CreateUserService {
         })
 
         if(userWithSameEmail) {
-            throw new AppError("Esse e-mail já está em uso")
+            throw new AppError("Esse e-mail já está em uso", 409)
         }
 
         const hashedPassword = await hash(password, 10)
