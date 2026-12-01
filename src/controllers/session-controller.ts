@@ -10,7 +10,7 @@ class SessionController {
     async create(req: Request, res: Response) {
 
         const bodySchema = z.object({
-            email: z.string().trim().email({message: "Digite corretamente o e-mail"}),
+            email: z.string().trim().toLowerCase().email({message: "Digite corretamente o e-mail"}),
             password: z.string()
         })
 
